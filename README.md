@@ -1,54 +1,24 @@
 # Library Management System - Flask Web Application with SQLite
 
-[![CI](https://github.com/mystic-bee/cisc327-library-management-a2-6433/actions/workflows/ci.yaml/badge.svg)](https://github.com/mystic-bee/cisc327-library-management-a2-6433/actions/workflows/ci.yaml)
-[![codecov](https://codecov.io/gh/mystic-bee/cisc327-library-management-a2-6433/graph/badge.svg?token=R1WLMMF8QD)](https://codecov.io/gh/mystic-bee/cisc327-library-management-a2-6433)
+[![CI](https://github.com/mystic-bee/library_management_system/actions/workflows/ci.yaml/badge.svg)](https://github.com/mystic-bee/library_management_system/actions/workflows/ci.yaml)
+[![codecov](https://codecov.io/gh/mystic-bee/library_management_system/graph/badge.svg?token=R1WLMMF8QD)](https://codecov.io/gh/mystic-bee/library_management_system)
 
 ## Overview
 
-This project contains a partial implementation of a Flask-based Library Management System with SQLite database, designed for CISC 327 (Software Quality Assurance) coursework.
+This project was built upon a partial implementation of a Flask-based Library Management System with SQLite database, designed for CISC 327 (Software Quality Assurance) coursework. Throughout the course, each assignment built upon the work of the last to:
+- Complete the implementation of core business logic functions for full intended functionality
+- Create comprehensive test suites (pytest unit tests, E2E testing with Playwright, stubbing and mocking for external dependencies such as an external payment API)
+- Setup a CI/CD workflow using GitHub Actions
+- Troubleshooting and fixing any bugs
+- Assess code coverage using CodeCov (100% achieved)
+- Containerize the application using Docker to ensure it runs consistently across environments.
+- Deploy Docker image to Docker Hub to demonstrate reproducibility and delivery readiness.
 
-Students are provided with:
+Below, the reports contain my findings, document my progress, and goes into depth about the different software testing and development methodologies that I employed throughout the completion of this project. 
 
-- [`requirements_specification.md`](requirements_specification.md): Complete requirements document with 7 functional requirements (R1-R7)
-- [`app.py`](app.py): Main Flask application with application factory pattern
-- [`routes/`](routes/): Modular Flask blueprints for different functionalities
-  - [`catalog_routes.py`](routes/catalog_routes.py): Book catalog display and management routes
-  - [`borrowing_routes.py`](routes/borrowing_routes.py): Book borrowing and return routes
-  - [`api_routes.py`](routes/api_routes.py): JSON API endpoints for late fees and search
-  - [`search_routes.py`](routes/search_routes.py): Book search functionality routes
-- [`database.py`](database.py): Database operations and SQLite functions
-- [`library_service.py`](library_service.py): **Business logic functions** (your main testing focus)
-- [`templates/`](templates/): HTML templates for the web interface
-- [`requirements.txt`](requirements.txt): Python dependencies
+## Reports
 
-## ❗ Known Issues
-The implemented functions may contain intentional bugs. Students should discover these through unit testing (to be covered in later assignments).
-
-## Database Schema
-**Books Table:**
-- `id` (INTEGER PRIMARY KEY)
-- `title` (TEXT NOT NULL)
-- `author` (TEXT NOT NULL)  
-- `isbn` (TEXT UNIQUE NOT NULL)
-- `total_copies` (INTEGER NOT NULL)
-- `available_copies` (INTEGER NOT NULL)
-
-**Borrow Records Table:**
-- `id` (INTEGER PRIMARY KEY)
-- `patron_id` (TEXT NOT NULL)
-- `book_id` (INTEGER FOREIGN KEY)
-- `borrow_date` (TEXT NOT NULL)
-- `due_date` (TEXT NOT NULL)
-- `return_date` (TEXT NULL)
-
-## Assignment Instructions
-See [`student_instructions.md`](student_instructions.md) for complete assignment details.
-
-**Resources for students:**
-
-- [Flask Documentation](https://flask.palletsprojects.com/)
-- [Test Driven Development](https://www.datacamp.com/tutorial/test-driven-development-in-python)
-- [Pytest framework](https://realpython.com/pytest-python-testing/)
-- [Python Blueprint](https://flask.palletsprojects.com/en/stable/blueprints)
-
-
+- [A1: Initial Project Setup and Test Case Generation (PDF)](Reports/A1_Kim_6433.pdf)
+- [A2: Extended Unit Testing & CI/CD Workflow Setup (PDF)](Reports/A2_Kim_6433.pdf)
+- [A3: Mocking, Stubbing, and Code Coverage Testing (PDF)](Reports/A3_Kim_6433.pdf)
+- [A4: End-to-End Testing and Application Containerization (PDF)](Reports/A4_Kim_6433.pdf)

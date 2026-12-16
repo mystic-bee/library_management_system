@@ -74,7 +74,7 @@ def test_borrow_and_return_book(test_setup, page: Page):
     # Click "Patron Status" button
     page.get_by_role("link", name="👤 Patron Status").click()
 
-    # Wait for redirection to catalog
+    # Wait for redirection to patron_status
     page.wait_for_url("**/patron_status")
 
     # Check that we were redirected to the patron status page
@@ -95,7 +95,7 @@ def test_borrow_and_return_book(test_setup, page: Page):
     # Click "Return Book" button
     page.get_by_role("link", name="↩️ Return Book").click()
 
-    # Wait for redirection to catalog
+    # Wait for redirection to return page
     page.wait_for_url("**/return")
 
     # Check that we were redirected to the return book page
